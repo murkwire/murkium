@@ -19,7 +19,7 @@ case "${1:-}" in
 esac
 
 docker info >/dev/null 2>&1 ||
-    { echo "Can't reach Docker. See 'One-time setup' in README.md." >&2; exit 1; }
+    { echo "Can't reach Docker. See 'One-time setup' in docs/BUILDING.md." >&2; exit 1; }
 
 [ -f "$root/upstream/ungoogled-chromium/chromium_version.txt" ] ||
     git -C "$root" submodule update --init --recursive

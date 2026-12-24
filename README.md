@@ -17,6 +17,11 @@
 
 
 
+<!-- BUILDING -->
+## Building
+
+See [docs/BUILDING.md](docs/BUILDING.md) for how to build, run and update Murkium.
+
 <!-- CONTRIBUTING -->
 ## Contributing
 
@@ -60,5 +65,5 @@ Other than that, your contribution will be treated the exact same as any other c
 [issues-shield]: https://img.shields.io/github/issues/murkwire/murkium.svg?style=for-the-badge
 [issues-url]: https://github.com/murkwire/murkium/issues
 [license-shield]: https://img.shields.io/github/license/murkwire/murkium.svg?style=for-the-badge
-[license-url]: https://github.com/murkwire/murkium/blob/master/LICENSE.txt
+[license-url]: https://github.com/murkwire/murkium/blob/main/LICENSE
 
