@@ -1,6 +1,6 @@
 # Building Murkium
 
-- x86-64 POSIX compliant OS (Linux, MacOS, FreeBSD, etc) or Windows with WSL with 16 GB of RAM and about 100 GB of free disk
+- ~~ x86-64 POSIX compliant OS (Linux, MacOS, FreeBSD, etc) or Windows with WSL with 16 GB of RAM and about 100 GB of free disk~~ As of now, only Linux is supported
 - Docker with buildx, git and rsync
 - A few hours for the first build
 
@@ -49,7 +49,7 @@ Do this whenever upstream releases. Chromium updates usually contain security fi
    ./build.sh --clean
    ./build.sh
    ```
-4. If it says `Patch does not apply`, fix that patch against the new source in `build/work/build/src`, then run `./build.sh` again.
+4. If it says `Patch does not apply`, fix that patch against the new source in `build/work/build/src`, then run `./build.sh` again. If `brand.py` stops with an error, upstream has moved or renamed something it changes.
 5. Run `./run.sh` and check the version at `chrome://version`.
 6. Update the pinned version above, refresh `LICENSES/` if upstream's changed, and commit `upstream` with any patch fixes.
 

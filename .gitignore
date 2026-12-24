@@ -1,2 +1,13 @@
 /build/
 *.log
+
+__pycache__/
+
+*.orig
+*.rej
+
+.vscode/
+.idea/
+*.swp
+.zed/
+*~

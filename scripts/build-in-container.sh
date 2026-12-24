@@ -12,13 +12,17 @@ fi
 fetch_sources false false ""
 apply_patches
 apply_domsub
+
+python3 /murkium/scripts/brand.py off "$_src_dir"
 bash /murkium/scripts/sync-patches.sh /murkium/patches "$_src_dir" "$VANILLA"
+python3 /murkium/scripts/brand.py "$([ "$VANILLA" = 1 ] && echo vanilla || echo on)" "$_src_dir"
 
 [ -x "$CARGO_HOME/bin/rustc" ] || install_rustup
 write_gn_args
 fix_tool_downloading
-# Upstream creates this link without -f, which breaks on a second run
 rm -f "${_src_dir:?}/third_party/rust-toolchain/crubit/lib/third_party/crubit"
+esbuild="${_src_dir:?}/third_party/devtools-frontend/src/node_modules/esbuild"
+[ ! -L "$esbuild" ] || rm "$esbuild"
 setup_toolchain
 
 cd "$_src_dir"

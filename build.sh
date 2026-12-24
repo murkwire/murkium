@@ -48,6 +48,7 @@ docker run --rm -i -u "$(id -u):$(id -g)" \
     -v "$work:/repo" \
     -v "$root/patches:/murkium/patches:ro" \
     -v "$root/scripts:/murkium/scripts:ro" \
+    -v "$root/branding:/murkium/branding:ro" \
     "$image" bash /murkium/scripts/build-in-container.sh
 
 echo "Finished! Start it with ./run.sh"

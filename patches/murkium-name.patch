@@ -1,0 +1,73 @@
+Use Murkium's name on Linux, without announcing it to others.
+
+- Desktop file, icon name and default profile folder become "murkium", so it
+  can't share a profile with an installed Chromium.
+- Google image search and casting (DIAL) would send the product name over the
+  network. They keep saying "Chromium" so Murkium users don't stand out.
+
+--- a/base/version_info/nix/version_extra_utils.cc
++++ b/base/version_info/nix/version_extra_utils.cc
+@@ -116,7 +116,7 @@
+   if (!name.empty()) {
+     return name;
+   }
+-  return "chromium-browser.desktop";
++  return "murkium.desktop";
+ #endif
+ }
+ 
+--- a/chrome/browser/media/router/discovery/dial/dial_service_impl.cc
++++ b/chrome/browser/media/router/discovery/dial/dial_service_impl.cc
+@@ -121,7 +121,7 @@
+       "USER-AGENT: %s/%s %s\r\n"
+       "\r\n",
+       kDialRequestAddress, kDialRequestPort, kDialMaxResponseDelaySecs,
+-      kDialSearchType, version_info::GetProductName().data(),
++      kDialSearchType, "Chromium",
+       version_info::GetVersionNumber().data(),
+       version_info::GetOSType().data()));
+   // 1500 is a good MTU value for most Ethernet LANs.
+--- a/chrome/browser/media/router/discovery/dial/dial_url_fetcher.cc
++++ b/chrome/browser/media/router/discovery/dial/dial_url_fetcher.cc
+@@ -78,7 +78,7 @@
+ 
+ std::string GetFakeOriginForDialLaunch() {
+   // Syntax: package:Google-Chrome.87.Mac-OS-X
+-  std::string product_name(version_info::GetProductName());
++  std::string product_name("Chromium");
+   base::ReplaceChars(product_name, " ", "-", &product_name);
+   std::string os_type(version_info::GetOSType());
+   base::ReplaceChars(os_type, " ", "-", &os_type);
+--- a/chrome/browser/search_engines/ui_thread_search_terms_data.cc
++++ b/chrome/browser/search_engines/ui_thread_search_terms_data.cc
+@@ -104,7 +104,7 @@
+   // Do not distinguish extended from regular stable in image search queries.
+   const std::string channel_name =
+       chrome::GetChannelName(chrome::WithExtendedStable(false));
+-  return base::StrCat({version_info::GetProductName(), " ",
++  return base::StrCat({"Chromium", " ",
+                        version_info::GetVersionNumber(),
+                        version_info::IsOfficialBuild() ? " (Official) " : " ",
+                        version_info::GetOSType(),
+--- a/chrome/browser/shell_integration_linux.cc
++++ b/chrome/browser/shell_integration_linux.cc
+@@ -587,7 +587,7 @@
+ #if BUILDFLAG(GOOGLE_CHROME_BRANDING)
+   return "google-chrome";
+ #else  // BUILDFLAG(CHROMIUM_BRANDING)
+-  return "chromium-browser";
++  return "murkium";
+ #endif
+ }
+ 
+--- a/chrome/common/chrome_paths_linux.cc
++++ b/chrome/common/chrome_paths_linux.cc
+@@ -96,7 +96,7 @@
+ #elif BUILDFLAG(GOOGLE_CHROME_BRANDING)
+   std::string data_dir_basename = "google-chrome";
+ #else
+-  std::string data_dir_basename = "chromium";
++  std::string data_dir_basename = "murkium";
+ #endif
+   // LINT.ThenChange(//chrome/installer/linux/snap/build.py:ConfigDirName)
+   *result = config_dir.Append(data_dir_basename + GetChannelSuffixForDataDir());
