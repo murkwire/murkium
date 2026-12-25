@@ -8,7 +8,8 @@ import sys
 from pathlib import Path
 
 mode, src = sys.argv[1], Path(sys.argv[2])
-overlay = Path(__file__).resolve().parent.parent / 'branding/overlay'
+branding = Path(__file__).resolve().parent.parent / 'branding'
+overlay = branding / 'overlay'
 orig = src / '.murkium-brand/orig'
 state = src / '.murkium-brand/state.json'
 
@@ -20,6 +21,12 @@ STRINGS = {
 }
 SETTINGS = 'chrome/app/settings_chromium_strings.grdp'  # included by the first one
 BRANDING = 'chrome/app/theme/chromium/BRANDING'
+FIRST_RUN = 'chrome/browser/ui/webui/ungoogled_first_run.h'
+ICON_SETS = [  # these have the logo drawn inside the page code
+    'ui/webui/resources/cr_elements/icons.html.ts',
+    'chrome/browser/resources/settings/icons.html.ts',
+    'chrome/browser/resources/webui_browser/icons.html.ts',
+]
 
 
 class Defines(dict):
@@ -61,6 +68,21 @@ def brand():
         assert (names, companies) == (4, 2), f'{BRANDING} has changed upstream'
         return text
 
+    def first_run(text):
+        page = (branding / 'first-run.html').read_text(encoding='utf-8')
+        text, pages = re.subn(r'(?s)R"\(.*?\n\)";', lambda _: f'R"html({page})html";', text)
+        assert pages == 1, f'{FIRST_RUN} has changed upstream'
+        return text
+
+    def icon_set(text):
+        logo = (branding / 'murkium.svg').read_text(encoding='utf-8')
+        move = re.search(r'<g transform="[^"]+">', logo)[0]
+        paths = ''.join(f'<path d="{d}"></path>' for d in re.findall(r'<path d="([^"]+)"', logo))
+        icon = f'<g id="chrome-product" viewBox="-14 -14 172 172">{move}{paths}</g></g>'
+        text, icons = re.subn(r'(?s)<g id="chrome-product".*?</g>', icon, text)
+        assert icons == 2, 'The page icons have changed upstream'
+        return text
+
     old = {grd: message_ids(grd) for grd in STRINGS}
     for path in [*STRINGS, SETTINGS]:
         edit(path, rename)
@@ -78,6 +100,9 @@ def brand():
     # Not translated, so done after the ids are matched up
     edit('chrome/app/chromium_strings.grd', lambda text: re.sub(r'(?m)^( *)The Chromium Authors$', r'\1Murkwire', text))
     edit(BRANDING, product)
+    edit(FIRST_RUN, first_run)
+    for path in ICON_SETS:
+        edit(path, icon_set)
     for icon in files(overlay):
         write(icon, (overlay / icon).read_bytes())
 

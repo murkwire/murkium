@@ -59,6 +59,14 @@ Do this whenever upstream releases. Chromium updates usually contain security fi
 
 To go back, check out the old tag in `upstream`, update its submodule and rebuild from clean.
 
+### Update the built-in extensions
+
+Do this for every release. The versions are pinned in [`extensions/list.txt`](../extensions/list.txt).
+
+1. Find the newest release of [uBlock Origin](https://github.com/gorhill/uBlock/releases) and [Chromium Web Store](https://github.com/NeverDecaf/chromium-web-store/releases).
+2. Change the version, link and sha256 on its line. GitHub shows the sha256 next to each file.
+3. Run `./build.sh`. It stops if a download doesn't match its sha256.
+
 The browser and its patches are pinned exactly. The build container and Rust compiler are not: upstream uses current Debian packages and stable Rust, so builds aren't bit-for-bit identical.
 
 ## Licences
@@ -68,6 +76,11 @@ Murkium's own code is [BSD-3-Clause](../LICENSE). It builds on:
 - [Chromium](https://www.chromium.org/) by The Chromium Authors ([licence](../LICENSES/chromium.txt))
 - [ungoogled-chromium](https://github.com/ungoogled-software/ungoogled-chromium) by The ungoogled-chromium Authors ([licence](../LICENSES/ungoogled-chromium.txt))
 - [ungoogled-chromium-portablelinux](https://github.com/ungoogled-software/ungoogled-chromium-portablelinux) ([licence](../LICENSES/ungoogled-chromium-portablelinux.txt))
+
+It comes with these extensions, unmodified:
+
+- [uBlock Origin](https://github.com/gorhill/uBlock) by Raymond Hill and contributors ([GPL-3.0](../LICENSES/ublock-origin.txt)). Each [release](https://github.com/gorhill/uBlock/releases) includes its source code.
+- [Chromium Web Store](https://github.com/NeverDecaf/chromium-web-store) by NeverDecaf ([MIT](../LICENSES/chromium-web-store.txt))
 
 Chromium includes many third-party components. A built browser lists their licences at `chrome://credits`.
 

@@ -1,0 +1,224 @@
+<!doctype html>
+<meta charset="utf-8" />
+<title>Welcome to Murkium</title>
+<meta name="color-scheme" content="light dark" />
+<style>
+  @import url(chrome://resources/css/text_defaults_md.css);
+  body {
+    font-family: Roboto, "Noto Sans", Arial, sans-serif;
+    font-size: 81.25%;
+  }
+  html {
+    color: #202124;
+    background: white;
+    line-height: 1.1em;
+  }
+  a {
+    color: #1967d2;
+  }
+  h2 {
+    margin: 0;
+    padding: 0.67em 1.33em;
+  }
+  p,
+  details {
+    border-top: 0.063em solid #f0f0f0;
+    margin: 0;
+    padding: 1em 2em;
+  }
+  ul,
+  ol {
+    padding-left: 2em;
+  }
+  code {
+    background: rgba(128 128 128 / 0.2);
+    padding: 0 0.5em;
+    border-radius: 0.25em;
+  }
+  summary {
+    cursor: pointer;
+  }
+  section {
+    width: 60em;
+    margin: 4em auto;
+    border-radius: 0.5em;
+    background: white;
+    box-shadow:
+      0 0.063em 0.125em 0 #c4c5c6,
+      0 0.125em 0.375em 0.125em #e2e3e3;
+  }
+  @media (prefers-color-scheme: dark) {
+    html {
+      color: #e8eaed;
+      background: #202124;
+    }
+    a {
+      color: #8ab4f8;
+    }
+    p,
+    details {
+      border-top: 0.063em solid #3f4042;
+    }
+    section {
+      background: #292a2d;
+      box-shadow:
+        0 0.063em 0.125em 0 #161719,
+        0 0.125em 0.375em 0.125em #1b1c1f;
+    }
+  }
+</style>
+<base target="_blank" />
+<section>
+  <h2>Welcome to Murkium</h2>
+  <p>
+    Murkium is a browser based on
+    <a href="https://github.com/ungoogled-software/ungoogled-chromium"
+      >ungoogled-chromium</a
+    >, which is Chromium without the Google services. Murkium adds its own new
+    tab page, an ad blocker and an easier way to install extensions.
+  </p>
+  <p>
+    You can open this page again at
+    <a href="chrome://welcome">chrome://welcome</a>.
+  </p>
+</section>
+<section>
+  <h2>Get started</h2>
+  <p>
+    <b>Choose a search engine.</b> Murkium doesn't pick one for you, so
+    searching won't work until you do. In
+    <a href="chrome://settings/searchEngines">search engine settings</a>, click
+    ⋮ next to the one you want, then <b>Make default</b>. You can also add your
+    own.
+  </p>
+  <p>
+    <b>Check the default settings.</b> Some are different from Chromium's. For
+    example, third-party cookies are blocked, and Murkium won't offer to save
+    passwords. See
+    <a
+      href="https://github.com/ungoogled-software/ungoogled-chromium/blob/master/docs/default_settings.md"
+      >the full list</a
+    >.
+  </p>
+  <p>
+    <b>Keep Murkium up to date.</b> It doesn't update itself. New versions often
+    fix security problems, so check
+    <a href="https://github.com/murkwire/murkium">Murkium on GitHub</a>
+    regularly.
+  </p>
+</section>
+<section>
+  <h2>Extensions</h2>
+  <p>
+    Murkium comes with two extensions. You can turn off or remove either one at
+    <a href="chrome://extensions">chrome://extensions</a>.
+  </p>
+  <p>
+    <b><a href="https://github.com/gorhill/uBlock">uBlock Origin</a></b> blocks
+    ads and trackers. It downloads updates to its filter lists from the sites
+    that host them.
+  </p>
+  <p>
+    <b
+      ><a href="https://github.com/NeverDecaf/chromium-web-store"
+        >Chromium Web Store</a
+      ></b
+    >
+    lets you install extensions from the
+    <a href="https://chromewebstore.google.com">Chrome Web Store</a>. Open an
+    extension's page there and click <b>Add to Chromium</b>. It also checks for
+    updates to your extensions, which means contacting Google if you installed
+    any from the Chrome Web Store. You can turn that off in its options.
+  </p>
+</section>
+<section>
+  <h2>How-to</h2>
+  <details>
+    <summary><b>Turn on spellcheck</b></summary>
+    <ol>
+      <li>
+        Open the
+        <a
+          href="https://chromium.googlesource.com/chromium/deps/hunspell_dictionaries/+/main"
+          >list of dictionaries</a
+        >
+        and click the <code>.bdic</code> file for your language. The page will
+        look mostly empty.
+      </li>
+      <li>
+        Click <b>txt</b> in the bottom right corner to download it. For US
+        English, you can use
+        <a
+          href="https://chromium.googlesource.com/chromium/deps/hunspell_dictionaries/+/main/en-US-10-2.bdic?format=TEXT"
+          >this direct link</a
+        >.
+      </li>
+      <li>
+        Choose the <code>.txt</code> file you downloaded. This page converts it
+        to a <code>.bdic</code> file:<br />
+        <input id="bdic" type="file" accept=".txt,text/plain" />
+      </li>
+      <li>
+        Move the <code>.bdic</code> file to
+        <code>~/.config/murkium/Dictionaries/</code>.
+      </li>
+      <li>
+        Turn on spellcheck in
+        <a href="chrome://settings/languages">language settings</a>. If it's
+        already on, restart Murkium.
+      </li>
+    </ol>
+  </details>
+  <p>
+    <b>Turn on extra features.</b> ungoogled-chromium adds options to
+    <a href="chrome://flags">chrome://flags</a>, which are mostly off by
+    default. See
+    <a
+      href="https://github.com/ungoogled-software/ungoogled-chromium/blob/master/docs/flags.md"
+      >what each one does</a
+    >.
+  </p>
+  <p>
+    <b>Something else?</b> Most of the
+    <a href="https://ungoogled-software.github.io/ungoogled-chromium-wiki/faq"
+      >ungoogled-chromium FAQ</a
+    >
+    applies to Murkium too.
+  </p>
+</section>
+<section>
+  <h2>Help and contributing</h2>
+  <p>
+    Found a problem?
+    <a href="https://github.com/murkwire/murkium/issues">Report it to Murkium</a
+    >, not to ungoogled-chromium.
+  </p>
+  <p>
+    Murkium is open source.
+    <a href="https://github.com/murkwire/murkium"
+      >See the code or contribute on GitHub</a
+    >.
+  </p>
+  <p>
+    Murkium is built on the work of the ungoogled-chromium and Chromium authors,
+    but isn't affiliated with or endorsed by them.
+  </p>
+</section>
+<script>
+  document.getElementById("bdic").onchange = function (e) {
+    var f = new FileReader();
+    ((f.onload = function () {
+      var a = document.createElement("a");
+      a.setAttribute(
+        "href",
+        "data:application/octet-stream;base64, " + f.result,
+      );
+      a.setAttribute(
+        "download",
+        e.target.files[0].name.replace(/\.[^/.]+$/, ".bdic"),
+      );
+      a.click();
+    }),
+      f.readAsText(this.files[0]));
+  };
+</script>

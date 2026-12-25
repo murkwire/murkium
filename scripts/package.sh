@@ -19,6 +19,7 @@ for file in chrome chrome_100_percent.pak chrome_200_percent.pak chrome_crashpad
 done
 find "$stage/locales" -name '*.info' -delete
 mv "$stage/chrome" "$stage/murkium"
+"$root/scripts/extensions.sh" "$stage"
 cp "$root/LICENSE" "$root"/LICENSES/* "$stage/licences/"
 
 tar -C "$root/build/release" -I 'xz -T0 -6' -cf "$stage.tar.xz" "$name"

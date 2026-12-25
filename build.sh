@@ -51,4 +51,10 @@ docker run --rm -i -u "$(id -u):$(id -g)" \
     -v "$root/branding:/murkium/branding:ro" \
     "$image" bash /murkium/scripts/build-in-container.sh
 
+if [ "$vanilla" = 1 ]; then
+    rm -rf "${work:?}/build/src/out/Default/extensions"
+else
+    "$root/scripts/extensions.sh"
+fi
+
 echo "Finished! Start it with ./run.sh"

@@ -1,0 +1,14 @@
+--- a/chrome/browser/extensions/extension_management.cc
++++ b/chrome/browser/extensions/extension_management.cc
+@@ -395,9 +395,9 @@
+       "always-prompt-for-install") {
+     return true;
+   }
+-  // No allowed install sites specified, disallow by default.
++  // No allowed install sites specified: ask, unless the flag says otherwise.
+   if (!global_settings_->install_sources.has_value())
+-    return false;
++    return !command_line.HasSwitch("extension-mime-request-handling");
+ 
+   const URLPatternSet& url_patterns = *global_settings_->install_sources;
+ 
