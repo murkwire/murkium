@@ -1,0 +1,218 @@
+The default Chromium new tab page, with customizations to make it universeral to any search engine.
+
+--- a/chrome/browser/history/top_sites_factory.cc
++++ b/chrome/browser/history/top_sites_factory.cc
+@@ -86,7 +86,7 @@
+   }
+   return false;
+ #else
+-  return true;
++  return false;
+ #endif  // BUILDFLAG(IS_ANDROID)
+ }
+ #endif  // !BUILDFLAG(IS_ANDROID) || BUILDFLAG(ENABLE_EXTENSIONS_CORE)
+--- a/chrome/browser/resources/new_tab_page/BUILD.gn
++++ b/chrome/browser/resources/new_tab_page/BUILD.gn
+@@ -16,6 +16,8 @@
+   icons_html_files = ntp_icons_html_files
+ 
+   static_files = [
++    "logo.svg",
++    "logo_dark.svg",
+     "new_tab_page.html",
+     "shared_vars.css",
+   ]
+--- a/chrome/browser/resources/new_tab_page/logo.css
++++ b/chrome/browser/resources/new_tab_page/logo.css
+@@ -30,31 +30,15 @@
+ }
+ 
+ #logo {
+-  --ntp-logo-image:
+-      url(chrome://resources/cr_components/searchbox/icons/google_logo.svg);
++  background-image: url(logo.svg);
++  background-size: 100%;
+   forced-color-adjust: none;
+-  height: 92px;
+-  width: 272px;
+-}
+-
+-:host([use-google-logo26_]) #logo {
+-  --ntp-logo-image:
+-      url(chrome://resources/cr_components/searchbox/icons/google_logo_26/google_logo.svg);
+-  height: 82px;
+-  width: 270px;
++  height: 88px;
++  width: 88px;
+ }
+ 
+-:host([single-colored]) #logo {
+-  -webkit-mask-image: var(--ntp-logo-image);
+-  -webkit-mask-repeat: no-repeat;
+-  -webkit-mask-size: 100%;
+-  background-color: var(--ntp-logo-color);
+-}
+-
+-:host(:not([single-colored])) #logo {
+-  background-image: var(--ntp-logo-image);
+-  background-repeat: no-repeat;
+-  background-size: 100%;
++:host([dark]) #logo {
++  background-image: url(logo_dark.svg);
+ }
+ 
+ :host([doodle-boxed_]:not([show-tight-doodle-boxing_])) #imageDoodle {
+--- /dev/null
++++ b/chrome/browser/resources/new_tab_page/logo_dark.svg
+@@ -0,0 +1 @@
++<svg version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="143.72244" height="143.34286" viewBox="0,0,143.72244,143.34286"><defs><linearGradient x1="207.6985" y1="147.6985" x2="282.30152" y2="222.30152" gradientUnits="userSpaceOnUse" id="color-1"><stop offset="0" stop-color="#8390a8"/><stop offset="1" stop-color="#5b8bad"/></linearGradient><linearGradient x1="238.42089" y1="113.32857" x2="238.42089" y2="244.08229" gradientUnits="userSpaceOnUse" id="color-2"><stop offset="0" stop-color="#8390a8"/><stop offset="1" stop-color="#66728a"/></linearGradient><linearGradient x1="185.71698" y1="191.29458" x2="316.66787" y2="191.29458" gradientUnits="userSpaceOnUse" id="color-3"><stop offset="0" stop-color="#5b8bad"/><stop offset="1" stop-color="#6fa3c8"/></linearGradient></defs><g transform="translate(-172.94543,-113.32857)"><g fill="none" stroke="none" stroke-miterlimit="10" font-family="sans-serif" font-size="12"><g><path d="M208.70778,222.19932c-0.55766,-0.00079 -1.01007,-0.45447 -1.00928,-1.01213l0.1022,-72.47941c0.00079,-0.55766 0.45447,-1.01007 1.01213,-1.00928l72.47941,0.1022c0.55766,0.00079 1.01007,0.45447 1.00928,1.01213l-0.1022,72.47941c-0.00079,0.55766 -0.45447,1.01007 -1.01213,1.00928z" id="d-58ed8aew" data-dimod-angle="0.08" fill="url(#color-1)" stroke-width="0"/><path d="M172.94545,240.4866l0.15315,-111.17082c0.01246,-8.83655 7.19578,-15.99965 16.03233,-15.98719l111.17086,0.16032c1.23572,0.00174 2.43965,0.14462 3.59455,0.41141c-0.59191,0.31598 -1.21898,0.79354 -1.71863,1.29179l-26.58275,26.50787l-73.08767,-0.1025c-0.65003,-0.00092 -1.17659,0.52416 -1.17751,1.17419l-0.10369,73.08775l-26.58273,26.50789c-0.49966,0.49825 -0.97898,1.12397 -1.29663,1.71498c-0.26353,-1.15564 -0.40301,-2.35997 -0.40128,-3.59569z" id="d-no9zaybz" fill="url(#color-2)" stroke-width="0.5"/><path d="M189.31153,256.5111c-1.23572,-0.00174 -2.43965,-0.14462 -3.59455,-0.41141c0.59191,-0.31598 1.21898,-0.79354 1.71863,-1.29179l26.58275,-26.50787l73.08767,0.1025c0.65003,0.00092 1.17659,-0.52416 1.17751,-1.17419l0.10369,-73.08775l26.58273,-26.50789c0.49966,-0.49825 0.97898,-1.12397 1.29663,-1.71498c0.26353,1.15564 0.40301,2.35997 0.40127,3.59569l-0.15315,111.17082c-0.01246,8.83655 -7.19578,15.99965 -16.03233,15.98719z" id="d-culhgqgh" fill="url(#color-3)" stroke-width="0.5"/></g></g></g></svg>
+--- /dev/null
++++ b/chrome/browser/resources/new_tab_page/logo.svg
+@@ -0,0 +1 @@
++<svg version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="143.72244" height="143.34286" viewBox="0,0,143.72244,143.34286"><defs><linearGradient x1="207.6985" y1="147.6985" x2="282.30152" y2="222.30152" gradientUnits="userSpaceOnUse" id="color-1"><stop offset="0" stop-color="#495163"/><stop offset="1" stop-color="#476e8a"/></linearGradient><linearGradient x1="238.42089" y1="113.32857" x2="238.42089" y2="244.08229" gradientUnits="userSpaceOnUse" id="color-2"><stop offset="0" stop-color="#495163"/><stop offset="1" stop-color="#373e4b"/></linearGradient><linearGradient x1="185.71698" y1="191.29458" x2="316.66787" y2="191.29458" gradientUnits="userSpaceOnUse" id="color-3"><stop offset="0" stop-color="#476e8a"/><stop offset="1" stop-color="#5a8aad"/></linearGradient></defs><g transform="translate(-172.94543,-113.32857)"><g fill="none" stroke="none" stroke-miterlimit="10" font-family="sans-serif" font-size="12"><g><path d="M208.70778,222.19932c-0.55766,-0.00079 -1.01007,-0.45447 -1.00928,-1.01213l0.1022,-72.47941c0.00079,-0.55766 0.45447,-1.01007 1.01213,-1.00928l72.47941,0.1022c0.55766,0.00079 1.01007,0.45447 1.00928,1.01213l-0.1022,72.47941c-0.00079,0.55766 -0.45447,1.01007 -1.01213,1.00928z" id="d-58ed8aew" data-dimod-angle="0.08" fill="url(#color-1)" stroke-width="0"/><path d="M172.94545,240.4866l0.15315,-111.17082c0.01246,-8.83655 7.19578,-15.99965 16.03233,-15.98719l111.17086,0.16032c1.23572,0.00174 2.43965,0.14462 3.59455,0.41141c-0.59191,0.31598 -1.21898,0.79354 -1.71863,1.29179l-26.58275,26.50787l-73.08767,-0.1025c-0.65003,-0.00092 -1.17659,0.52416 -1.17751,1.17419l-0.10369,73.08775l-26.58273,26.50789c-0.49966,0.49825 -0.97898,1.12397 -1.29663,1.71498c-0.26353,-1.15564 -0.40301,-2.35997 -0.40128,-3.59569z" id="d-no9zaybz" fill="url(#color-2)" stroke-width="0.5"/><path d="M189.31153,256.5111c-1.23572,-0.00174 -2.43965,-0.14462 -3.59455,-0.41141c0.59191,-0.31598 1.21898,-0.79354 1.71863,-1.29179l26.58275,-26.50787l73.08767,0.1025c0.65003,0.00092 1.17659,-0.52416 1.17751,-1.17419l0.10369,-73.08775l26.58273,-26.50789c0.49966,-0.49825 0.97898,-1.12397 1.29663,-1.71498c0.26353,1.15564 0.40301,2.35997 0.40127,3.59569l-0.15315,111.17082c-0.01246,8.83655 -7.19578,15.99965 -16.03233,15.98719z" id="d-culhgqgh" fill="url(#color-3)" stroke-width="0.5"/></g></g></g></svg>
+--- a/chrome/browser/resources/new_tab_page/logo.ts
++++ b/chrome/browser/resources/new_tab_page/logo.ts
+@@ -108,15 +108,15 @@
+     super();
+ 
+     this.pageHandler_ = browserProxyFactory.getInstance().handler;
+-    this.pageHandler_.getDoodle().then(({doodle}) => {
+-      this.doodle_ = doodle;
+-      this.loaded_ = true;
+-    });
++    this.loaded_ = true;
+   }
+ 
+   override willUpdate(changedProperties: PropertyValues<this>) {
+     super.willUpdate(changedProperties);
+ 
++    this.toggleAttribute(
++        'dark', !!this.theme?.backgroundImage || !!this.theme?.isDark);
++
+     this.imageDoodle_ = this.computeImageDoodle_();
+     this.imageUrl_ = this.computeImageUrl_();
+     this.showAnimation_ = this.computeShowAnimation_();
+--- a/chrome/browser/search/search.cc
++++ b/chrome/browser/search/search.cc
+@@ -176,7 +176,8 @@
+       return NewTabURLDetails(GURL(), NEW_TAB_URL_INCOGNITO);
+     }
+ 
+-    const bool default_is_google = DefaultSearchProviderIsGoogle(profile);
++    [[maybe_unused]] const bool default_is_google =
++        DefaultSearchProviderIsGoogle(profile);
+ 
+ #if BUILDFLAG(IS_ANDROID)
+     const bool is_desktop_android = IsWebUiNtpEnabledForDesktopAndroid();
+@@ -196,9 +197,7 @@
+       }
+     }
+ #else
+-    const GURL local_url(default_is_google
+-                             ? chrome::ChromeUINewTabPageURLAsGURL()
+-                             : GURL(chrome::kChromeUINewTabPageThirdPartyURL));
++    const GURL local_url(chrome::ChromeUINewTabPageURLAsGURL());
+ #endif
+     return NewTabURLDetails(local_url, NEW_TAB_URL_VALID);
+   }
+--- a/chrome/browser/ui/webui/new_tab_page/core/ntp_load_time_data.cc
++++ b/chrome/browser/ui/webui/new_tab_page/core/ntp_load_time_data.cc
+@@ -50,6 +50,7 @@
+ #include "components/omnibox/common/omnibox_features.h"
+ #include "components/prefs/pref_service.h"
+ #include "components/search/ntp_features.h"
++#include "components/search_engines/template_url.h"
+ #include "components/search_engines/template_url_service.h"
+ #include "components/strings/grit/components_strings.h"
+ #include "components/themes/ntp_background_data.h"
+@@ -629,33 +630,15 @@
+            base::FeatureList::IsEnabled(
+                ntp_realbox::kNtpRealboxDynamicAiModeButtonPreventEarlyPaint));
+ 
+-  if (ntp_realbox::IsNtpRealboxNextEnabled(profile)) {
+-    if (base::FeatureList::IsEnabled(
+-            ntp_realbox::kNtpRealboxCyclingPlaceholders)) {
+-      dict.Set("searchBoxPlaceholder",
+-               l10n_util::GetStringUTF8(
+-                   IDS_NTP_SEARCH_BOX_DYNAMIC_PLACEHOLDER_ASK_GOOGLE));
+-    } else {
+-      switch (ntp_realbox::kSteadyPlaceholder.Get()) {
+-        case ntp_realbox::PlaceholderText::ASK_OR_TYPE:
+-          dict.Set("searchBoxPlaceholder",
+-                   l10n_util::GetStringFUTF16(
+-                       IDS_WEBUI_OMNIBOX_PLACEHOLDER_TEXT, u"Google"));
+-          break;
+-        case ntp_realbox::PlaceholderText::ASK:
+-          dict.Set("searchBoxPlaceholder",
+-                   l10n_util::GetStringUTF8(
+-                       IDS_NTP_SEARCH_BOX_DYNAMIC_PLACEHOLDER_ASK_GOOGLE));
+-          break;
+-        default:
+-          NOTREACHED();
+-      }
+-    }
+-
+-  } else {
+-    dict.Set("searchBoxPlaceholder",
+-             l10n_util::GetStringUTF8(IDS_GOOGLE_SEARCH_BOX_EMPTY_HINT_MD));
+-  }
++  const auto* template_url_service =
++      TemplateURLServiceFactory::GetForProfile(profile);
++  const TemplateURL* search_engine =
++      template_url_service ? template_url_service->GetDefaultSearchProvider()
++                           : nullptr;
++  dict.Set("searchBoxPlaceholder",
++           l10n_util::GetStringFUTF16(
++               IDS_OMNIBOX_PLACEHOLDER_TEXT,
++               search_engine ? search_engine->short_name() : u""));
+ 
+   dict.Set("keepMenuOpenOnTabSelectForRealbox",
+            omnibox::kKeepMenuOpenOnTabSelectForRealbox.Get());
+@@ -772,9 +755,8 @@
+ 
+   dict.Merge(MostVisitedHandler::GetWebUIDataSourceDict());
+   dict.Merge(SearchboxHandler::GetWebUIDataSourceDict(
+-      profile, {.enable_voice_search = true,
+-                .enable_lens_search = profile->GetPrefs()->GetBoolean(
+-                    prefs::kLensDesktopNTPSearchEnabled),
++      profile, {.enable_voice_search = false,
++                .enable_lens_search = false,
+                 .session_allows_drag_and_drop = session_allows_drag_and_drop}));
+ 
+ // TODO(b/502297163): Implement for Android.
+--- a/components/search/ntp_features.cc
++++ b/components/search/ntp_features.cc
+@@ -103,7 +103,7 @@
+     &kNtpComponentExtension, "use_component_updater", true};
+ 
+ // If enabled, customization of Chrome will be promoted on the NTP.
+-BASE_FEATURE(kNtpCustomizeChromeAutoOpen, base::FEATURE_ENABLED_BY_DEFAULT);
++BASE_FEATURE(kNtpCustomizeChromeAutoOpen, base::FEATURE_DISABLED_BY_DEFAULT);
+ 
+ // If enabled, shows Customize Chrome button on Android.
+ BASE_FEATURE(kNtpCustomizeWebUiAndroid, base::FEATURE_DISABLED_BY_DEFAULT);
+@@ -175,12 +175,7 @@
+ 
+ // If enabled, OneGoogleBar will be shown. Disabled on Android to save memory.
+ // This is a kill switch. Keep indefinitely.
+-BASE_FEATURE(kNtpOneGoogleBar,
+-#if BUILDFLAG(IS_ANDROID)
+-             base::FEATURE_DISABLED_BY_DEFAULT);
+-#else
+-             base::FEATURE_ENABLED_BY_DEFAULT);
+-#endif
++BASE_FEATURE(kNtpOneGoogleBar, base::FEATURE_DISABLED_BY_DEFAULT);
+ 
+ // If enabled, outlook calendar module will be shown.
+ BASE_FEATURE(kNtpOutlookCalendarModule,
+--- a/ui/webui/resources/cr_components/most_visited/most_visited.css
++++ b/ui/webui/resources/cr_components/most_visited/most_visited.css
+@@ -262,7 +262,7 @@
+ .tile-icon {
+   align-items: center;
+   background-color: var(--tile-background-color);
+-  border-radius: 50%;
++  border-radius: 16px;
+   display: flex;
+   flex-shrink: 0;
+   height: var(--icon-size);
