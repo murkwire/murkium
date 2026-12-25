@@ -42,9 +42,9 @@ if [ -z "${JOBS:-}" ]; then
 fi
 
 echo "Building $version with $JOBS jobs (vanilla=$vanilla)"
-docker buildx build --load -t "$image" -f "$work/docker/build.Dockerfile" "$work/docker"
+[ -n "${KEEP_IMAGE:-}" ] || docker buildx build --load -t "$image" -f "$work/docker/build.Dockerfile" "$work/docker"
 docker run --rm -i -u "$(id -u):$(id -g)" \
-    -e JOBS="$JOBS" -e VANILLA="$vanilla" \
+    -e JOBS="$JOBS" -e VANILLA="$vanilla" -e TIME_LIMIT="${TIME_LIMIT:-}" \
     -v "$work:/repo" \
     -v "$root/patches:/murkium/patches:ro" \
     -v "$root/scripts:/murkium/scripts:ro" \

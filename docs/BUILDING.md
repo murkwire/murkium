@@ -33,6 +33,10 @@ If a build stops partway, run the same command again and it carries on. You will
 | `./build.sh --clean` | Delete the source tree and build output, keep the download |
 | `JOBS=6 ./build.sh` | Use fewer jobs if you run out of memory |
 
+## Build on GitHub
+
+On the repo's Actions tab, pick **Build**, then **Run workflow**. Expect it to take 8 to 10 hours, split over several machines. When it's done, download `murkium-linux-x64` from the bottom of the run's page, unpack it and run `murkium`.
+
 ## Update to a new version
 
 Do this whenever upstream releases. Chromium updates usually contain security fixes, so they come before features.

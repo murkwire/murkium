@@ -1,0 +1,89 @@
+name: Build part
+description: Compile until finished or out of time, then upload the browser or the unfinished tree
+
+inputs:
+  first:
+    description: Start from scratch instead of continuing an earlier part
+    default: "false"
+
+outputs:
+  finished:
+    description: Whether the browser is built
+    value: ${{ steps.build.outputs.finished }}
+
+runs:
+  using: composite
+  steps:
+    - name: Free disk space
+      shell: bash
+      run: |
+        sudo rm -rf /usr/local/lib/android /usr/local/.ghcup /usr/lib/jvm \
+          /usr/lib/google-cloud-sdk /usr/lib/dotnet /usr/share/dotnet /usr/share/swift
+        df -h /
+
+    - name: Download the unfinished tree
+      if: inputs.first != 'true'
+      uses: actions/download-artifact@v8
+      with: { name: unfinished-tree }
+
+    - name: Unpack it
+      if: inputs.first != 'true'
+      shell: bash
+      run: |
+        docker load -i image.tar
+        rm image.tar
+        tar -xf tree.tar.zst
+        rm tree.tar.zst
+
+    - name: Build
+      id: build
+      shell: bash
+      env:
+        TIME_LIMIT: 4.5h
+        KEEP_IMAGE: ${{ inputs.first != 'true' && '1' || '' }}
+      run: |
+        code=0
+        ./build.sh || code=$?
+        case $code in
+          0) echo "finished=true" >> "$GITHUB_OUTPUT" ;;
+          124) echo "finished=false" >> "$GITHUB_OUTPUT" ;;
+          *) exit $code ;;
+        esac
+
+    - name: Package
+      if: steps.build.outputs.finished == 'true'
+      shell: bash
+      run: |
+        build/work/build/src/out/Default/chrome --version | grep '^Murkium '
+        ./scripts/package.sh
+
+    - name: Upload the browser
+      if: steps.build.outputs.finished == 'true'
+      uses: actions/upload-artifact@v7
+      with:
+        name: murkium-linux-x64
+        path: build/release/*.tar.xz
+        if-no-files-found: error
+        compression-level: 0
+
+    - name: Pack the unfinished tree
+      if: steps.build.outputs.finished == 'false'
+      shell: bash
+      run: |
+        rm -rf build/work/build/download_cache
+        tar --format=posix -I 'zstd -T0 -3' -cf tree.tar.zst build
+        docker save murkium-builder -o image.tar
+        ls -lh tree.tar.zst image.tar
+
+    - name: Upload the unfinished tree
+      if: steps.build.outputs.finished == 'false'
+      uses: actions/upload-artifact@v7
+      with:
+        name: unfinished-tree
+        path: |
+          tree.tar.zst
+          image.tar
+        if-no-files-found: error
+        retention-days: 1
+        overwrite: true
+        compression-level: 0

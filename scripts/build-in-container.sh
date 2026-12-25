@@ -33,4 +33,4 @@ cd "$_src_dir"
 # Same settings as upstream's maybe_build, plus a job limit
 export RUSTC_BOOTSTRAP=1
 export RUSTFLAGS+=' -Clink-args=-Wl,-z,origin -Clink-args=-Wl,-rpath,$ORIGIN/../lib'
-ninja -j "$JOBS" -C out/Default chrome chromedriver
+${TIME_LIMIT:+timeout -k 5m -s INT "$TIME_LIMIT"} ninja -j "$JOBS" -C out/Default chrome chromedriver

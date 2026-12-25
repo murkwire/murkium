@@ -20,7 +20,7 @@
 <!-- BUILDING -->
 ## Building
 
-See [docs/BUILDING.md](docs/BUILDING.md) for how to build, run and update Murkium.
+See [docs/BUILDING.md](docs/BUILDING.md) for how to build, run and update Murkium, both locally and on a GitHub action.
 
 <!-- CONTRIBUTING -->
 ## Contributing

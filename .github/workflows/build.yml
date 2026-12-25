@@ -1,0 +1,56 @@
+name: Build
+
+on: workflow_dispatch
+
+permissions:
+  contents: read
+
+concurrency: build
+
+jobs:
+  part1:
+    runs-on: ubuntu-latest
+    outputs:
+      finished: ${{ steps.build.outputs.finished }}
+    steps:
+      - uses: actions/checkout@v7
+        with: { submodules: recursive }
+      - uses: ./.github/actions/build-part
+        id: build
+        with: { first: true }
+
+  part2:
+    needs: part1
+    if: needs.part1.outputs.finished == 'false'
+    runs-on: ubuntu-latest
+    outputs:
+      finished: ${{ steps.build.outputs.finished }}
+    steps:
+      - uses: actions/checkout@v7
+        with: { submodules: recursive }
+      - uses: ./.github/actions/build-part
+        id: build
+
+  part3:
+    needs: part2
+    if: needs.part2.outputs.finished == 'false'
+    runs-on: ubuntu-latest
+    outputs:
+      finished: ${{ steps.build.outputs.finished }}
+    steps:
+      - uses: actions/checkout@v7
+        with: { submodules: recursive }
+      - uses: ./.github/actions/build-part
+        id: build
+
+  part4:
+    needs: part3
+    if: needs.part3.outputs.finished == 'false'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with: { submodules: recursive }
+      - uses: ./.github/actions/build-part
+        id: build
+      - if: steps.build.outputs.finished == 'false'
+        run: echo "::error::Another part is probably needed"; exit 1
