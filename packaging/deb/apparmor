@@ -1,0 +1,8 @@
+abi <abi/4.0>,
+include <tunables/global>
+
+profile murkium /opt/murkium/murkium flags=(unconfined) {
+  userns,
+
+  include if exists <local/murkium>
+}

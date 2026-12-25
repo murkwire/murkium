@@ -56,13 +56,16 @@ runs:
       run: |
         build/work/build/src/out/Default/chrome --version | grep '^Murkium '
         ./scripts/package.sh
+        ./scripts/deb.sh
 
     - name: Upload the browser
       if: steps.build.outputs.finished == 'true'
       uses: actions/upload-artifact@v7
       with:
         name: murkium-linux-x64
-        path: build/release/*.tar.xz
+        path: |
+          build/release/*.tar.xz
+          build/release/*.deb
         if-no-files-found: error
         compression-level: 0
 

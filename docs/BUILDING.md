@@ -33,6 +33,22 @@ If a build stops partway, run the same command again and it carries on. You will
 | `./build.sh --clean` | Delete the source tree and build output, keep the download |
 | `JOBS=6 ./build.sh` | Use fewer jobs if you run out of memory |
 
+## Install it
+
+This packs your build into a `.deb` for Debian, Ubuntu and anything based on them:
+
+```bash
+./scripts/package.sh && ./scripts/deb.sh
+```
+
+```bash
+sudo apt install --reinstall ./build/release/murkium_*_amd64.deb
+```
+
+To remove it, run `sudo apt purge murkium`. Your bookmarks and settings stay in `~/.config/murkium`.
+
+It doesn't update itself. Install a newer `.deb` over it to update.
+
 ## Build on GitHub
 
 On the repo's Actions tab, pick **Build**, then **Run workflow**. Expect it to take 8 to 10 hours, split over several machines. When it's done, download `murkium-linux-x64` from the bottom of the run's page, unpack it and run `murkium`.

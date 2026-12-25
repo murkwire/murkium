@@ -19,6 +19,7 @@ for file in chrome chrome_100_percent.pak chrome_200_percent.pak chrome_crashpad
 done
 find "$stage/locales" -name '*.info' -delete
 mv "$stage/chrome" "$stage/murkium"
+strip --strip-unneeded "$stage/murkium" "$stage/chrome_crashpad_handler" "$stage"/*.so "$stage/libvulkan.so.1"
 "$root/scripts/extensions.sh" "$stage"
 cp "$root/LICENSE" "$root"/LICENSES/* "$stage/licences/"
 

@@ -1,0 +1,10 @@
+#!/bin/sh
+set -e
+
+if [ "$1" = configure ]; then
+    update-alternatives --install /usr/bin/x-www-browser x-www-browser /usr/bin/murkium 100
+    # Lets the sandbox work on systems that restrict user namespaces
+    if command -v apparmor_parser >/dev/null && aa-enabled --quiet 2>/dev/null; then
+        apparmor_parser -r /etc/apparmor.d/murkium || true
+    fi
+fi
